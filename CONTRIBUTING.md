@@ -4,7 +4,7 @@
 
 ```bash
 # Clone and install
-git clone https://github.com/liuxiaotong/data-recipe.git
+git clone https://github.com/knowlyr/data-recipe.git
 cd data-recipe
 python -m venv .venv
 source .venv/bin/activate

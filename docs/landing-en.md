@@ -13,9 +13,9 @@
 <p><em>Reverse-engineer any AI dataset: extract schemas, estimate costs, and generate production-ready documentation from samples or requirement docs</em></p>
 
 <p>
-<a href="https://github.com/liuxiaotong/data-recipe">GitHub</a> ·
-<a href="https://pypi.org/project/knowlyr-datarecipe/">PyPI</a> ·
-<a href="https://knowlyr.com">knowlyr.com</a>
+<a href="https://knowlyr.com/en/opensource/data-recipe.html">Project Page</a> ·
+<a href="https://github.com/knowlyr/data-recipe">GitHub</a> ·
+<a href="https://pypi.org/project/knowlyr-datarecipe/">PyPI</a>
 </p>
 
 </div>
@@ -89,7 +89,7 @@ Each stage outputs both human-readable (Markdown) and machine-parseable (JSON/YA
 
 ## Ecosystem
 
-DataRecipe is part of the **knowlyr** data infrastructure:
+DataRecipe is part of the **Knowlyr** data infrastructure:
 
 | Layer | Project | Role |
 |:---|:---|:---|
@@ -109,9 +109,10 @@ knowlyr-datacheck validate ./projects/tencent_CL-bench/          # Validate
 
 <div align="center">
 <br/>
-<a href="https://github.com/liuxiaotong/data-recipe">GitHub</a> ·
-<a href="https://pypi.org/project/knowlyr-datarecipe/">PyPI</a> ·
-<a href="https://knowlyr.com">knowlyr.com</a>
+<a href="https://knowlyr.com/en/opensource/data-recipe.html">Project Page</a> ·
+<a href="https://github.com/knowlyr/data-recipe">GitHub</a> ·
+<a href="https://pypi.org/project/knowlyr-datarecipe/">PyPI</a>
 <br/><br/>
-<sub><a href="https://github.com/liuxiaotong">knowlyr</a> — automated dataset reverse engineering and reproduction cost estimation</sub>
+<sub>DataRecipe — automated dataset reverse engineering and reproduction cost estimation</sub><br/>
+<sub>Built by <a href="https://github.com/knowlyr">Knowlyr（集识光年）</a> · <a href="https://knowlyr.com">knowlyr.com</a> · <a href="https://knowlyrlab.com">Seven Eighths Lab</a></sub>
 </div>
