@@ -11,188 +11,29 @@
 
 <h1>DataRecipe</h1>
 
-<h3>自动化数据集逆向工程与复刻成本估算<br/>Automated Dataset Reverse Engineering</h3>
+<h3>自动化数据集逆向工程与复刻成本估算</h3>
 
 <p><strong>六阶段分析流水线 · LLM 增强层 · 23+ 生产文档 · Token 级成本建模</strong><br/>
-<em>从数据集样本或需求文档出发，自动推断 Schema、提取标注规范、估算复刻成本，输出覆盖 6 类角色的生产级文档</em></p>
+<em>从 HuggingFace 数据集或需求文档出发，自动推断 Schema、提取标注规范并估算复刻成本</em></p>
 
+[![CI](https://github.com/knowlyr/data-recipe/actions/workflows/ci.yml/badge.svg)](https://github.com/knowlyr/data-recipe/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/knowlyr-datarecipe?color=blue)](https://pypi.org/project/knowlyr-datarecipe/)
 [![Downloads](https://img.shields.io/pypi/dm/knowlyr-datarecipe?color=green)](https://pypi.org/project/knowlyr-datarecipe/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 <br/>
-[![Tests](https://img.shields.io/badge/tests-3572_passed-brightgreen.svg)](#开发-development)
-[![Coverage](https://img.shields.io/badge/coverage-97%25-brightgreen.svg)](#开发-development)
-[![MCP Tools](https://img.shields.io/badge/MCP_Tools-12-purple.svg)](#mcp-服务器-mcp-server)
-[![Output](https://img.shields.io/badge/Output-23+_documents-orange.svg)](#输出结构-output-structure)
+[![MCP Tools](https://img.shields.io/badge/MCP_Tools-12-purple.svg)](#mcp-服务器)
+[![Output](https://img.shields.io/badge/Output-23+_documents-orange.svg)](#输出结构)
 
-[官网介绍](https://knowlyr.com/opensource/data-recipe.html) · [摘要](#摘要-abstract) · [问题陈述](#问题陈述-problem-statement) · [形式化框架](#形式化框架-formal-framework) · [架构](#架构-architecture) · [核心创新](#核心创新-key-innovations) · [快速开始](#快速开始-quick-start) · [输出结构](#输出结构-output-structure) · [MCP 服务器](#mcp-服务器-mcp-server) · [生态系统](#生态系统-ecosystem) · [参考文献](#参考文献-references)
+[官网介绍](https://knowlyr.com/opensource/data-recipe.html) · [安装](#安装) · [快速开始](#快速开始) · [输出结构](#输出结构) · [MCP 服务器](#mcp-服务器) · [架构](#架构) · [形式化框架](#形式化框架) · [生态系统](#生态系统) · [参考文献](#参考文献)
 
 </div>
 
 ---
 
-## 摘要 / Abstract
+**DataRecipe**（`knowlyr-datarecipe`）是面向 AI 数据集与需求文档（PDF、Word、图片、文本）的逆向工程工具。通过六阶段分析流水线自动推断 Schema、提取评分标准与 Prompt 模板、建模分阶段成本与人机分配比例，并生成覆盖 6 类角色的 23+ 份生产级文档。
 
-复刻一个 AI 数据集需要回答三个问题：**数据长什么样** (Schema)、**要花多少钱** (Cost)、**怎么做** (Methodology)。现有方法依赖人工阅读论文和样本，逐个回答这三个问题——耗时、主观、不可复用。
-
-DataRecipe 提出**自动化数据集逆向工程框架** (automated dataset reverse engineering)：从数据集样本或需求文档出发，通过**六阶段分析流水线** (6-stage analysis pipeline) 自动推断 Schema 结构、提取评分标准和 Prompt 模板、估算分阶段成本、分析人机分配比例，输出覆盖 6 类用户角色的 **23+ 生产级文档**。**LLM 增强层** (LLM Enhancement Layer) 一次调用生成 `EnhancedContext`，将模板化文档升级为具备领域洞察的专业分析。
-
-> **DataRecipe** implements an automated dataset reverse engineering framework. The system ingests HuggingFace datasets or requirement documents (PDF/Word/Image), runs a 6-stage analysis pipeline (schema inference, rubric extraction, prompt extraction, cost modeling, human-machine split, benchmark comparison), and generates 23+ production documents for 6 stakeholder roles (executive, PM, annotators, engineers, finance, AI agents). An LLM Enhancement Layer produces `EnhancedContext` in a single call, upgrading template outputs to domain-specific professional analyses. 3572 tests, 97% coverage.
-
----
-
-## 问题陈述 / Problem Statement
-
-数据集复刻领域面临三个结构性问题：
-
-| 根本性问题 | 形式化定义 | 现有方法局限 | DataRecipe 的方法 |
-|:---|:---|:---|:---|
-| **逆向不可自动化**<br/>Manual Reverse Engineering | 从样本推断构建规范需要人工阅读论文、分析数据结构、编写规范 | 全人工流程，耗时数天，跨数据集不可复用 | 六阶段自动分析流水线：Schema 推断 → 评分标准提取 → Prompt 模板提取 → 成本建模 → 人机分配 → 行业基准 |
-| **成本不可预估**<br/>Cost Opacity | 复刻成本隐含在标注方案、人员配置、质检策略中 $\implies$ 总成本 = $\sum_i f(t_i, c_i, q_i)$ | 依赖"经验估算"，无标准化成本模型 | Token 级精确分析 + 分阶段成本明细 + 人机分配比例 |
-| **文档碎片化**<br/>Documentation Fragmentation | 决策层、项目经理、标注团队需要不同视角的文档 | 手工编写不同文档，格式和内容不统一 | 23+ 文档统一生成，覆盖 6 类用户角色，人类可读 + 机器可解析双格式 |
-
-> DataRecipe 不是数据集浏览器。它是**数据集的逆向工程工具**——回答"这个数据集是怎么做的、花了多少钱、我怎么复刻"，输出可以直接用于生产的完整方案。
-
----
-
-## 形式化框架 / Formal Framework
-
-### 数据集 Schema 推断 / Dataset Schema Inference
-
-数据集 Schema 推断为四元组 $\mathcal{S} = \langle F, T, C, D \rangle$：
-
-| 符号 | 定义 | 说明 |
-|:---|:---|:---|
-| $F = \{f_1, \ldots, f_n\}$ | 字段集合 | 自动从样本推断 |
-| $T: F \to \{\text{text}, \text{int}, \text{float}, \text{list}, \text{enum}\}$ | 类型映射 | 统计推断 |
-| $C: F \to \text{Constraints}$ | 约束映射 | range / enum / length |
-| $D: F \to \text{Distribution}$ | 分布描述 | 长度 / 频率 / 基数 |
-
-### 成本模型 / Cost Model
-
-复刻成本分解为分阶段模型：
-
-$$\text{Cost}(D) = \sum_{p \in \text{phases}} \left( c_h(p) \cdot |F_h(p)| + c_m(p) \cdot |F_m(p)| \right)$$
-
-其中 $c_h, c_m$ 分别为人工和机器单位成本，$|F_h|, |F_m|$ 为人工和机器处理的字段量。人机分配比例 $\rho = \frac{|F_h|}{|F_h| + |F_m|}$ 由字段复杂度决定。
-
-### 复杂度评分 / Complexity Scoring
-
-数据集复刻难度由四个维度综合决定：
-
-$$\text{Difficulty}(D) = w_d \cdot d_{\text{domain}} + w_s \cdot d_{\text{schema}} + w_z \cdot d_{\text{size}} + w_q \cdot d_{\text{quality}}$$
-
-其中 $d_{\text{domain}}$ 为领域专业度，$d_{\text{schema}}$ 为 Schema 复杂度（字段数 × 约束数），$d_{\text{size}}$ 为规模系数，$d_{\text{quality}}$ 为质量要求等级。
-
-### LLM 增强层 / LLM Enhancement Layer
-
-在分析和文档生成之间插入增强层——一次 LLM 调用生成 `EnhancedContext`（14 个增强字段），所有文档生成器消费该对象：
-
-$$\text{Docs} = \{g_i(\text{Analysis}, \text{EnhancedContext})\}_{i=1}^{23}$$
-
-三种运行模式：`auto`（自动检测环境）、`interactive`（宿主 LLM 处理）、`api`（独立调用 Anthropic / OpenAI）。
-
----
-
-## 架构 / Architecture
-
-```mermaid
-graph LR
-    I["输入<br/>HF 数据集 / PDF / Word"] --> P["解析器<br/>文档提取"]
-    P --> A1["Schema<br/>推断"]
-    A1 --> A2["评分标准<br/>提取"]
-    A2 --> A3["Prompt<br/>提取"]
-    A3 --> A4["成本<br/>建模"]
-    A4 --> A5["人机<br/>分配"]
-    A5 --> A6["行业<br/>基准对比"]
-    A6 --> E["LLM 增强器<br/>EnhancedContext"]
-    E --> G["生成器<br/>23+ 文档"]
-
-    style A1 fill:#0969da,color:#fff,stroke:#0969da
-    style E fill:#8b5cf6,color:#fff,stroke:#8b5cf6
-    style G fill:#2da44e,color:#fff,stroke:#2da44e
-    style I fill:#1a1a2e,color:#e0e0e0,stroke:#444
-    style P fill:#1a1a2e,color:#e0e0e0,stroke:#444
-    style A2 fill:#1a1a2e,color:#e0e0e0,stroke:#444
-    style A3 fill:#1a1a2e,color:#e0e0e0,stroke:#444
-    style A4 fill:#1a1a2e,color:#e0e0e0,stroke:#444
-    style A5 fill:#1a1a2e,color:#e0e0e0,stroke:#444
-    style A6 fill:#1a1a2e,color:#e0e0e0,stroke:#444
-```
-
-### 六阶段分析流水线 / Six-Stage Analysis Pipeline
-
-| 阶段 | 模块 | 产出 |
-|:---|:---|:---|
-| 1. Schema 推断 | `deep_analyzer.py` | 字段结构、类型、约束、分布 |
-| 2. 评分标准提取 | `rubrics_analyzer.py` | 评分标准、标注维度 |
-| 3. Prompt 提取 | `prompt_extractor.py` | Prompt 模板、变量结构 |
-| 4. 成本建模 | `phased_model.py` · `token_analyzer.py` | 分阶段成本、Token 分析 |
-| 5. 人机分配 | `human_machine_split.py` | 人工/机器分配比例 |
-| 6. 行业基准对比 | `industry_benchmark.py` | 行业基准对比 |
-
-### 面向角色的输出 / Stakeholder-Oriented Output
-
-| 角色 | 关注目录 | 获得什么 |
-|:---|:---|:---|
-| 决策层 | `01_决策参考/` | 价值评分、ROI 分析、竞争定位 |
-| 项目经理 | `02_项目管理/` | 里程碑、验收标准、风险管理 |
-| 标注团队 | `03_标注规范/` | 标注指南、培训手册、质检清单 |
-| 技术团队 | `04_复刻指南/` | 生产 SOP、数据结构、复刻策略 |
-| 财务 | `05_成本分析/` | 分阶段成本、人机分配 |
-| AI Agent | `08_AI_Agent/` | 结构化上下文、可执行流水线 |
-
----
-
-## 核心创新 / Key Innovations
-
-### 1. LLM 增强层 / LLM Enhancement Layer
-
-核心创新：在分析和生成之间插入 LLM 增强层——一次调用生成 `EnhancedContext`（14 个字段），将模板化文档升级为专业分析。
-
-| 文档 | 无 LLM | 有 LLM |
-|:---|:---|:---|
-| EXECUTIVE_SUMMARY | 通用占位符 | 具体 ROI 数字、竞争定位 |
-| ANNOTATION_SPEC | 模板化规范 | 领域标注指导、常见错误 |
-| REPRODUCTION_GUIDE | 几乎空白 | 完整复刻策略、风险矩阵 |
-
-三种运行模式：`auto`（自动检测）、`interactive`（宿主 LLM）、`api`（独立调用）。
-
-### 2. 六阶段自动化分析 / Six-Stage Automated Analysis
-
-从样本到完整方案的六阶段自动化流水线，无需人工干预。每个阶段的输出同时生成人类可读 (Markdown) 和机器可解析 (JSON/YAML) 格式。
-
-### 3. 多源输入 / Multi-Source Input
-
-支持 HuggingFace 数据集直接分析和需求文档分析（PDF / Word / 图片 / 文本），两种路径共享相同的输出结构和文档生成器。
-
-**智能难度验证**：当文档含难度要求时，自动提取验证配置并生成 `DIFFICULTY_VALIDATION.md`。
-
-### 4. Token 级成本分析 / Token-Level Cost Analysis
-
-基于 Token 精确分析的分阶段成本模型，包含人机分配比例、复杂度校准、行业基准对比：
-
-```bash
-knowlyr-datarecipe deep-analyze tencent/CL-bench --use-llm
-```
-
-### 5. Radar 集成 / Radar Integration
-
-与 AI Dataset Radar 深度集成——从 Radar 报告批量分析新发现的数据集，生成综合报告：
-
-```bash
-knowlyr-datarecipe batch-from-radar radar_report.json
-knowlyr-datarecipe integrate-report
-```
-
-### 6. Agent 可消费的输出 / Agent-Ready Output
-
-`08_AI_Agent/` 目录包含结构化上下文 (`agent_context.json`)、工作流状态 (`workflow_state.json`)、推理链 (`reasoning_traces.json`) 和可执行流水线 (`pipeline.yaml`)——AI Agent 可以直接消费这些输出来执行后续任务。
-
----
-
-## 快速开始 / Quick Start
+## 安装
 
 ```bash
 pip install knowlyr-datarecipe
@@ -210,17 +51,21 @@ pip install knowlyr-datarecipe[all]      # 全部
 
 </details>
 
+## 快速开始
+
+### CLI
+
 ```bash
 # 分析 HuggingFace 数据集（纯本地，无需 API key）
 knowlyr-datarecipe deep-analyze tencent/CL-bench
 
-# 启用 LLM 增强
+# 启用单次 LLM 增强，获得更具领域深度的分析文档
 knowlyr-datarecipe deep-analyze tencent/CL-bench --use-llm
 
-# 分析需求文档
+# 分析需求文档（PDF / Word / 图片 / 文本）
 knowlyr-datarecipe analyze-spec requirements.pdf
 
-# 交互模式（在 Claude Code 中使用，无需 API key）
+# 交互模式（在 Claude Code 中使用宿主 LLM，无需单独配置 API key）
 knowlyr-datarecipe analyze-spec requirements.pdf --interactive
 ```
 
@@ -239,12 +84,23 @@ result.save("./projects/CL-bench/")
 
 ---
 
-## 输出结构 / Output Structure
+## 输出结构
+
+一次分析输出 23+ 份结构化文档，分别面向 6 类角色：
+
+| 角色 | 关注目录 | 获得什么 |
+|:---|:---|:---|
+| 决策层 | `01_决策参考/` | 价值评分、ROI 分析、竞争定位 |
+| 项目经理 | `02_项目管理/` | 里程碑、验收标准、风险管理 |
+| 标注团队 | `03_标注规范/` | 标注指南、培训手册、质检清单 |
+| 技术团队 | `04_复刻指南/` | 生产 SOP、数据结构、复刻策略 |
+| 财务 | `05_成本分析/` | 分阶段成本、人机分配 |
+| AI Agent | `08_AI_Agent/` | 结构化上下文、工作流状态、可执行流水线 |
 
 <details>
 <summary>完整目录结构（23+ 文件）</summary>
 
-```
+```text
 projects/{数据集名}/
 ├── README.md                        # 导航枢纽
 ├── recipe_summary.json              # 核心摘要 (Radar 兼容)
@@ -265,7 +121,40 @@ projects/{数据集名}/
 
 ---
 
-## MCP 服务器 / MCP Server
+## 核心创新
+
+### 1. LLM 增强层
+
+在分析和文档生成之间插入 LLM 增强层——一次调用生成 `EnhancedContext`（14 个增强字段），供所有文档生成器复用：
+
+| 文档 | 无 LLM | 有 LLM |
+|:---|:---|:---|
+| `EXECUTIVE_SUMMARY` | 通用占位符 | 具体 ROI 数字、竞争定位 |
+| `ANNOTATION_SPEC` | 模板化规范 | 领域标注指导、常见错误 |
+| `REPRODUCTION_GUIDE` | 几乎空白 | 完整复刻策略、风险矩阵 |
+
+支持三种运行模式：`auto`（自动检测环境）、`interactive`（宿主 LLM）、`api`（Anthropic / OpenAI）。
+
+### 2. 六阶段自动化分析与多源输入
+
+支持 HuggingFace 数据集与需求文档（PDF / Word / 图片 / 文本）双路径输入，共享同一套流水线与文档生成器，同时输出人类可读（Markdown）与机器可解析（JSON/YAML）格式。需求文档含难度要求时，自动提取验证配置并生成 `DIFFICULTY_VALIDATION.md`。
+
+### 3. Token 级成本分析与 Radar 集成
+
+基于 Token 精确统计的分阶段成本模型，包含人机分配比例、复杂度校准与行业基准对比，并支持从 AI Dataset Radar 报告批量分析：
+
+```bash
+knowlyr-datarecipe batch-from-radar radar_report.json
+knowlyr-datarecipe integrate-report
+```
+
+### 4. Agent 可消费的输出
+
+`08_AI_Agent/` 目录提供 `agent_context.json`、`workflow_state.json`、`reasoning_traces.json` 与 `pipeline.yaml`，方便下游 Agent 直接驱动标注、合成与质检。
+
+---
+
+## MCP 服务器
 
 ```json
 {
@@ -295,7 +184,7 @@ projects/{数据集名}/
 
 ---
 
-## CLI 参考 / CLI Reference
+## CLI 参考
 
 <details>
 <summary>完整命令列表</summary>
@@ -318,7 +207,91 @@ projects/{数据集名}/
 
 ---
 
-## 生态系统 / Ecosystem
+## 架构
+
+```mermaid
+graph LR
+    I["输入<br/>HF 数据集 / PDF / Word"] --> P["解析器<br/>文档提取"]
+    P --> A1["Schema<br/>推断"]
+    A1 --> A2["评分标准<br/>提取"]
+    A2 --> A3["Prompt<br/>提取"]
+    A3 --> A4["成本<br/>建模"]
+    A4 --> A5["人机<br/>分配"]
+    A5 --> A6["行业<br/>基准对比"]
+    A6 --> E["LLM 增强器<br/>EnhancedContext"]
+    E --> G["生成器<br/>23+ 文档"]
+
+    style A1 fill:#0969da,color:#fff,stroke:#0969da
+    style E fill:#8b5cf6,color:#fff,stroke:#8b5cf6
+    style G fill:#2da44e,color:#fff,stroke:#2da44e
+    style I fill:#1a1a2e,color:#e0e0e0,stroke:#444
+    style P fill:#1a1a2e,color:#e0e0e0,stroke:#444
+    style A2 fill:#1a1a2e,color:#e0e0e0,stroke:#444
+    style A3 fill:#1a1a2e,color:#e0e0e0,stroke:#444
+    style A4 fill:#1a1a2e,color:#e0e0e0,stroke:#444
+    style A5 fill:#1a1a2e,color:#e0e0e0,stroke:#444
+    style A6 fill:#1a1a2e,color:#e0e0e0,stroke:#444
+```
+
+### 六阶段分析流水线
+
+| 阶段 | 模块 | 产出 |
+|:---|:---|:---|
+| 1. Schema 推断 | `deep_analyzer.py` | 字段结构、类型、约束、分布 |
+| 2. 评分标准提取 | `rubrics_analyzer.py` | 评分标准、标注维度 |
+| 3. Prompt 提取 | `prompt_extractor.py` | Prompt 模板、变量结构 |
+| 4. 成本建模 | `phased_model.py` · `token_analyzer.py` | 分阶段成本、Token 分析 |
+| 5. 人机分配 | `human_machine_split.py` | 人工/机器分配比例 |
+| 6. 行业基准对比 | `industry_benchmark.py` | 行业基准对比 |
+
+---
+
+## 问题陈述
+
+复刻一个 AI 数据集需要回答三个问题：**数据长什么样**（Schema）、**要花多少钱**（Cost）、**怎么做**（Methodology）。
+
+| 根本性问题 | 形式化定义 | 现有方法局限 | DataRecipe 的方法 |
+|:---|:---|:---|:---|
+| **逆向不可自动化** | 从样本推断构建规范需要人工阅读论文、分析数据结构、编写规范 | 全人工流程，耗时数天，跨数据集不可复用 | 六阶段自动分析流水线：Schema 推断 → 评分标准提取 → Prompt 模板提取 → 成本建模 → 人机分配 → 行业基准 |
+| **成本不可预估** | 复刻成本隐含在标注方案、人员配置、质检策略中，总成本 = $\sum_i f(t_i, c_i, q_i)$ | 依赖经验估算，无标准化成本模型 | Token 级精确分析 + 分阶段成本明细 + 人机分配比例 |
+| **文档碎片化** | 决策层、项目经理、标注团队需要不同视角的文档 | 手工编写不同文档，格式和内容不统一 | 23+ 文档统一生成，覆盖 6 类用户角色，人类可读 + 机器可解析双格式 |
+
+> DataRecipe 不是数据集浏览器，而是**数据集的逆向工程工具**——回答这个数据集是怎么做的、花了多少钱、怎么复刻，输出可以直接投入生产的完整方案。
+
+---
+
+## 形式化框架
+
+### 数据集 Schema 推断
+
+数据集 Schema 推断为四元组 $\mathcal{S} = \langle F, T, C, D \rangle$：
+
+| 符号 | 定义 | 说明 |
+|:---|:---|:---|
+| $F = \{f_1, \ldots, f_n\}$ | 字段集合 | 自动从样本推断 |
+| $T: F \to \{\text{text}, \text{int}, \text{float}, \text{list}, \text{enum}\}$ | 类型映射 | 统计推断 |
+| $C: F \to \text{Constraints}$ | 约束映射 | range / enum / length |
+| $D: F \to \text{Distribution}$ | 分布描述 | 长度 / 频率 / 基数 |
+
+### 成本模型
+
+$$\text{Cost}(D) = \sum_{p \in \text{phases}} \left( c_h(p) \cdot |F_h(p)| + c_m(p) \cdot |F_m(p)| \right)$$
+
+其中 $c_h, c_m$ 分别为人工和机器单位成本，$|F_h|, |F_m|$ 为人工和机器处理的字段量。人机分配比例 $\rho = \frac{|F_h|}{|F_h| + |F_m|}$ 由字段复杂度决定。
+
+### 复杂度评分
+
+$$\text{Difficulty}(D) = w_d \cdot d_{\text{domain}} + w_s \cdot d_{\text{schema}} + w_z \cdot d_{\text{size}} + w_q \cdot d_{\text{quality}}$$
+
+其中 $d_{\text{domain}}$ 为领域专业度，$d_{\text{schema}}$ 为 Schema 复杂度（字段数 × 约束数），$d_{\text{size}}$ 为规模系数，$d_{\text{quality}}$ 为质量要求等级。
+
+### LLM 增强层
+
+$$\text{Docs} = \{g_i(\text{Analysis}, \text{EnhancedContext})\}_{i=1}^{23}$$
+
+---
+
+## 生态系统
 
 <details>
 <summary>架构图</summary>
@@ -373,22 +346,20 @@ knowlyr-datacheck validate ./projects/tencent_CL-bench/          # 质检
 
 ---
 
-## 开发 / Development
+## 开发
 
 ```bash
 git clone https://github.com/knowlyr/data-recipe.git
 cd data-recipe
-make install
-make test    # 3572 个测试用例，97% 覆盖率
+pip install -e ".[dev]" datasets
+pytest -q
 ```
 
-**CI**：GitHub Actions，Python 3.10--3.13。Tag push 自动发布 PyPI + GitHub Release。
-
-详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+CI 通过 GitHub Actions 在 Python 3.10–3.13 上自动运行测试；Tag 推送后自动发布 PyPI 与 GitHub Release。开发规范详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ---
 
-## 参考文献 / References
+## 参考文献
 
 - **Dataset Documentation** — Gebru, T. et al., 2021. *Datasheets for Datasets.* Communications of the ACM — 数据集文档化的标准框架
 - **Data-Centric AI** — Zha, D. et al., 2023. *Data-centric Artificial Intelligence: A Survey.* [arXiv:2303.10158](https://arxiv.org/abs/2303.10158) — 以数据为中心的 AI 方法论
@@ -398,7 +369,7 @@ make test    # 3572 个测试用例，97% 覆盖率
 
 ---
 
-## 许可证 / License
+## 许可证
 
 [MIT](LICENSE)
 
