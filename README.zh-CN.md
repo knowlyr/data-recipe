@@ -21,13 +21,12 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 <br/>
-[![CI](https://github.com/liuxiaotong/data-recipe/actions/workflows/ci.yml/badge.svg)](https://github.com/liuxiaotong/data-recipe/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-3572_passed-brightgreen.svg)](#开发-development)
 [![Coverage](https://img.shields.io/badge/coverage-97%25-brightgreen.svg)](#开发-development)
 [![MCP Tools](https://img.shields.io/badge/MCP_Tools-12-purple.svg)](#mcp-服务器-mcp-server)
 [![Output](https://img.shields.io/badge/Output-23+_documents-orange.svg)](#输出结构-output-structure)
 
-[摘要](#摘要-abstract) · [问题陈述](#问题陈述-problem-statement) · [形式化框架](#形式化框架-formal-framework) · [架构](#架构-architecture) · [核心创新](#核心创新-key-innovations) · [快速开始](#快速开始-quick-start) · [输出结构](#输出结构-output-structure) · [MCP 服务器](#mcp-服务器-mcp-server) · [生态系统](#生态系统-ecosystem) · [参考文献](#参考文献-references)
+[官网介绍](https://knowlyr.com/opensource/data-recipe.html) · [摘要](#摘要-abstract) · [问题陈述](#问题陈述-problem-statement) · [形式化框架](#形式化框架-formal-framework) · [架构](#架构-architecture) · [核心创新](#核心创新-key-innovations) · [快速开始](#快速开始-quick-start) · [输出结构](#输出结构-output-structure) · [MCP 服务器](#mcp-服务器-mcp-server) · [生态系统](#生态系统-ecosystem) · [参考文献](#参考文献-references)
 
 </div>
 
@@ -357,12 +356,12 @@ graph LR
 |:---|:---|:---|:---|
 | 发现 | **AI Dataset Radar** | 数据集竞争情报、趋势分析 | [GitHub](https://github.com/liuxiaotong/ai-dataset-radar) |
 | 分析 | **DataRecipe** | 逆向工程 · Schema 推断 · 成本建模 · LLM 增强分析 | 当前项目 |
-| 生产 | **DataSynth** / **DataLabel** | LLM 批量合成 / 轻量标注 | [GitHub](https://github.com/liuxiaotong/data-synth) · [GitHub](https://github.com/liuxiaotong/data-label) |
-| 质量 | **DataCheck** | 规则验证、重复检测、分布分析 | [GitHub](https://github.com/liuxiaotong/data-check) |
-| 审计 | **ModelAudit** | 蒸馏检测、模型指纹 | [GitHub](https://github.com/liuxiaotong/model-audit) |
-| 身份 | **knowlyr-id** | 身份系统 + AI 员工运行时 | [GitHub](https://github.com/liuxiaotong/knowlyr-id) |
-| 协商 | **Crew** | 对抗式多智能体协商 · 持久记忆进化 · MCP 原生 | [GitHub](https://github.com/liuxiaotong/knowlyr-crew) |
-| 训练 | **knowlyr-gym** | Gymnasium 风格 RL 框架 · 过程奖励模型 · SFT/DPO/GRPO | [GitHub](https://github.com/liuxiaotong/knowlyr-gym) |
+| 生产 | **DataSynth** / **DataLabel** | LLM 批量合成 / 轻量标注 | [GitHub](https://github.com/knowlyr/data-synth) · [GitHub](https://github.com/knowlyr/data-label) |
+| 质量 | **DataCheck** | 规则验证、重复检测、分布分析 | [GitHub](https://github.com/knowlyr/data-check) |
+| 审计 | **ModelAudit** | 蒸馏检测、模型指纹 | [GitHub](https://github.com/knowlyr/model-audit) |
+| 身份 | **knowlyr-id** | 身份系统 + AI 员工运行时 | — |
+| 协商 | **ensoul** | 对抗式多智能体协商 · 持久记忆进化 · MCP 原生 | [GitHub](https://github.com/knowlyr/ensoul) |
+| 训练 | **knowlyr-gym** | Gymnasium 风格 RL 框架 · 过程奖励模型 · SFT/DPO/GRPO | [GitHub](https://github.com/knowlyr/knowlyr-gym) |
 
 ```bash
 # 端到端工作流
@@ -377,7 +376,7 @@ knowlyr-datacheck validate ./projects/tencent_CL-bench/          # 质检
 ## 开发 / Development
 
 ```bash
-git clone https://github.com/liuxiaotong/data-recipe.git
+git clone https://github.com/knowlyr/data-recipe.git
 cd data-recipe
 make install
 make test    # 3572 个测试用例，97% 覆盖率
@@ -406,5 +405,6 @@ make test    # 3572 个测试用例，97% 覆盖率
 ---
 
 <div align="center">
-<sub><a href="https://github.com/liuxiaotong">knowlyr</a> — 自动化数据集逆向工程与复刻成本估算</sub>
+<sub><a href="https://knowlyr.com/opensource/data-recipe.html">DataRecipe</a> — 自动化数据集逆向工程与复刻成本估算</sub><br/>
+<sub>Built by <a href="https://github.com/knowlyr">Knowlyr（集识光年）</a> · <a href="https://knowlyr.com">knowlyr.com</a> · <a href="https://knowlyrlab.com">Seven Eighths Lab</a></sub>
 </div>

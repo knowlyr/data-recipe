@@ -13,9 +13,9 @@
 <p><em>逆向分析任意 AI 数据集：提取 Schema、估算成本、从样本或需求文档生成生产级文档</em></p>
 
 <p>
-<a href="https://github.com/liuxiaotong/data-recipe">GitHub</a> ·
-<a href="https://pypi.org/project/knowlyr-datarecipe/">PyPI</a> ·
-<a href="https://knowlyr.com">knowlyr.com</a>
+<a href="https://knowlyr.com/opensource/data-recipe.html">官网介绍</a> ·
+<a href="https://github.com/knowlyr/data-recipe">GitHub</a> ·
+<a href="https://pypi.org/project/knowlyr-datarecipe/">PyPI</a>
 </p>
 
 </div>
@@ -89,7 +89,7 @@ graph LR
 
 ## 生态系统
 
-DataRecipe 是 **knowlyr** 数据基础设施的一部分：
+DataRecipe 是 **Knowlyr（集识光年）** 数据基础设施的一部分：
 
 | 层 | 项目 | 职责 |
 |:---|:---|:---|
@@ -109,9 +109,10 @@ knowlyr-datacheck validate ./projects/tencent_CL-bench/          # 质检
 
 <div align="center">
 <br/>
-<a href="https://github.com/liuxiaotong/data-recipe">GitHub</a> ·
-<a href="https://pypi.org/project/knowlyr-datarecipe/">PyPI</a> ·
-<a href="https://knowlyr.com">knowlyr.com</a>
+<a href="https://knowlyr.com/opensource/data-recipe.html">官网介绍</a> ·
+<a href="https://github.com/knowlyr/data-recipe">GitHub</a> ·
+<a href="https://pypi.org/project/knowlyr-datarecipe/">PyPI</a>
 <br/><br/>
-<sub><a href="https://github.com/liuxiaotong">knowlyr</a> — 自动化数据集逆向工程与复刻成本估算</sub>
+<sub>DataRecipe — 自动化数据集逆向工程与复刻成本估算</sub><br/>
+<sub>Built by <a href="https://github.com/knowlyr">Knowlyr（集识光年）</a> · <a href="https://knowlyr.com">knowlyr.com</a> · <a href="https://knowlyrlab.com">Seven Eighths Lab</a></sub>
 </div>
