@@ -327,7 +327,7 @@ graph LR
 
 | 层 | 项目 | 说明 | 仓库 |
 |:---|:---|:---|:---|
-| 发现 | **AI Dataset Radar** | 数据集竞争情报、趋势分析 | [GitHub](https://github.com/liuxiaotong/ai-dataset-radar) |
+| 发现 | **AI Dataset Radar** | 数据集竞争情报、趋势分析 | [GitHub](https://github.com/knowlyr/ai-dataset-radar) |
 | 分析 | **DataRecipe** | 逆向工程 · Schema 推断 · 成本建模 · LLM 增强分析 | 当前项目 |
 | 生产 | **DataSynth** / **DataLabel** | LLM 批量合成 / 轻量标注 | [GitHub](https://github.com/knowlyr/data-synth) · [GitHub](https://github.com/knowlyr/data-label) |
 | 质量 | **DataCheck** | 规则验证、重复检测、分布分析 | [GitHub](https://github.com/knowlyr/data-check) |
