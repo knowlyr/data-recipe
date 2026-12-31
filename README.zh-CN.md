@@ -11,10 +11,10 @@
 
 <h1>DataRecipe</h1>
 
-<h3>自动化数据集逆向工程与复刻成本估算</h3>
+<h3>自动化数据集结构与 Rubric 解析及构建成本估算</h3>
 
 <p><strong>六阶段分析流水线 · LLM 增强层 · 23+ 生产文档 · Token 级成本建模</strong><br/>
-<em>从 HuggingFace 数据集或需求文档出发，自动推断 Schema、提取标注规范并估算复刻成本</em></p>
+<em>从 HuggingFace 数据集或需求文档出发，自动推断 Schema、提取标注规范并估算构建成本</em></p>
 
 [![CI](https://github.com/knowlyr/data-recipe/actions/workflows/ci.yml/badge.svg)](https://github.com/knowlyr/data-recipe/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/knowlyr-datarecipe?color=blue)](https://pypi.org/project/knowlyr-datarecipe/)
@@ -31,7 +31,7 @@
 
 ---
 
-**DataRecipe**（`knowlyr-datarecipe`）是面向 AI 数据集与需求文档（PDF、Word、图片、文本）的逆向工程工具。通过六阶段分析流水线自动推断 Schema、提取评分标准与 Prompt 模板、建模分阶段成本与人机分配比例，并生成覆盖 6 类角色的 23+ 份生产级文档。
+**DataRecipe**（`knowlyr-datarecipe`）是面向 AI 数据集与需求文档（PDF、Word、图片、文本）的结构与 Rubric 解析工具。通过六阶段分析流水线自动推断 Schema、提取评分标准与 Prompt 模板、建模分阶段成本与人机分配比例，并生成覆盖 6 类角色的 23+ 份生产级文档。
 
 ## 安装
 
@@ -93,7 +93,7 @@ result.save("./projects/CL-bench/")
 | 决策层 | `01_决策参考/` | 价值评分、ROI 分析、竞争定位 |
 | 项目经理 | `02_项目管理/` | 里程碑、验收标准、风险管理 |
 | 标注团队 | `03_标注规范/` | 标注指南、培训手册、质检清单 |
-| 技术团队 | `04_复刻指南/` | 生产 SOP、数据结构、复刻策略 |
+| 技术团队 | `04_复刻指南/` | 生产 SOP、数据结构、构建策略 |
 | 财务 | `05_成本分析/` | 分阶段成本、人机分配 |
 | AI Agent | `08_AI_Agent/` | 结构化上下文、工作流状态、可执行流水线 |
 
@@ -131,7 +131,7 @@ projects/{数据集名}/
 |:---|:---|:---|
 | `EXECUTIVE_SUMMARY` | 通用占位符 | 具体 ROI 数字、竞争定位 |
 | `ANNOTATION_SPEC` | 模板化规范 | 领域标注指导、常见错误 |
-| `REPRODUCTION_GUIDE` | 几乎空白 | 完整复刻策略、风险矩阵 |
+| `REPRODUCTION_GUIDE` | 几乎空白 | 完整构建策略、风险矩阵 |
 
 支持三种运行模式：`auto`（自动检测环境）、`interactive`（宿主 LLM）、`api`（Anthropic / OpenAI）。
 
@@ -248,15 +248,15 @@ graph LR
 
 ## 问题陈述
 
-复刻一个 AI 数据集需要回答三个问题：**数据长什么样**（Schema）、**要花多少钱**（Cost）、**怎么做**（Methodology）。
+构建一个类似的 AI 数据集需要回答三个问题：**数据长什么样**（Schema）、**要花多少钱**（Cost）、**怎么做**（Methodology）。
 
 | 根本性问题 | 形式化定义 | 现有方法局限 | DataRecipe 的方法 |
 |:---|:---|:---|:---|
-| **逆向不可自动化** | 从样本推断构建规范需要人工阅读论文、分析数据结构、编写规范 | 全人工流程，耗时数天，跨数据集不可复用 | 六阶段自动分析流水线：Schema 推断 → 评分标准提取 → Prompt 模板提取 → 成本建模 → 人机分配 → 行业基准 |
-| **成本不可预估** | 复刻成本隐含在标注方案、人员配置、质检策略中，总成本 = $\sum_i f(t_i, c_i, q_i)$ | 依赖经验估算，无标准化成本模型 | Token 级精确分析 + 分阶段成本明细 + 人机分配比例 |
+| **数据集解析难以自动化** | 从样本推断构建规范需要人工阅读论文、分析数据结构、编写规范 | 全人工流程，耗时数天，跨数据集不可复用 | 六阶段自动分析流水线：Schema 推断 → 评分标准提取 → Prompt 模板提取 → 成本建模 → 人机分配 → 行业基准 |
+| **成本不可预估** | 构建成本隐含在标注方案、人员配置、质检策略中，总成本 = $\sum_i f(t_i, c_i, q_i)$ | 依赖经验估算，无标准化成本模型 | Token 级精确分析 + 分阶段成本明细 + 人机分配比例 |
 | **文档碎片化** | 决策层、项目经理、标注团队需要不同视角的文档 | 手工编写不同文档，格式和内容不统一 | 23+ 文档统一生成，覆盖 6 类用户角色，人类可读 + 机器可解析双格式 |
 
-> DataRecipe 不是数据集浏览器，而是**数据集的逆向工程工具**——回答这个数据集是怎么做的、花了多少钱、怎么复刻，输出可以直接投入生产的完整方案。
+> DataRecipe 不是数据集浏览器，而是**数据集解析工具**——回答这个数据集是怎么做的、花了多少钱、怎么构建类似数据集，输出可以直接投入生产的完整方案。
 
 ---
 
@@ -298,7 +298,7 @@ $$\text{Docs} = \{g_i(\text{Analysis}, \text{EnhancedContext})\}_{i=1}^{23}$$
 
 ```mermaid
 graph LR
-    Radar["Radar<br/>数据发现"] --> Recipe["Recipe<br/>逆向分析"]
+    Radar["Radar<br/>数据发现"] --> Recipe["Recipe<br/>数据集解析"]
     Recipe --> Synth["Synth<br/>数据合成"]
     Recipe --> Label["Label<br/>数据标注"]
     Synth --> Check["Check<br/>质量验证"]
@@ -327,12 +327,12 @@ graph LR
 
 | 层 | 项目 | 说明 | 仓库 |
 |:---|:---|:---|:---|
-| 发现 | **AI Dataset Radar** | 数据集竞争情报、趋势分析 | [GitHub](https://github.com/knowlyr/ai-dataset-radar) |
-| 分析 | **DataRecipe** | 逆向工程 · Schema 推断 · 成本建模 · LLM 增强分析 | 当前项目 |
+| 发现 | **AI Dataset Radar** | 数据集动态追踪、趋势分析 | [GitHub](https://github.com/knowlyr/ai-dataset-radar) |
+| 分析 | **DataRecipe** | 数据集解析 · Schema 推断 · 成本建模 · LLM 增强分析 | 当前项目 |
 | 生产 | **DataSynth** / **DataLabel** | LLM 批量合成 / 轻量标注 | [GitHub](https://github.com/knowlyr/data-synth) · [GitHub](https://github.com/knowlyr/data-label) |
 | 质量 | **DataCheck** | 规则验证、重复检测、分布分析 | [GitHub](https://github.com/knowlyr/data-check) |
 | 审计 | **ModelAudit** | 蒸馏检测、模型指纹 | [GitHub](https://github.com/knowlyr/model-audit) |
-| 身份 | **knowlyr-id** | 身份系统 + AI 员工运行时 | — |
+| 身份 | **knowlyr-id** | 身份与治理层 | — |
 | 协商 | **ensoul** | 对抗式多智能体协商 · 持久记忆进化 · MCP 原生 | [GitHub](https://github.com/knowlyr/ensoul) |
 | 训练 | **knowlyr-gym** | Gymnasium 风格 RL 框架 · 过程奖励模型 · SFT/DPO/GRPO | [GitHub](https://github.com/knowlyr/knowlyr-gym) |
 
@@ -365,7 +365,6 @@ CI 通过 GitHub Actions 在 Python 3.10–3.13 上自动运行测试；Tag 推�
 - **Data-Centric AI** — Zha, D. et al., 2023. *Data-centric Artificial Intelligence: A Survey.* [arXiv:2303.10158](https://arxiv.org/abs/2303.10158) — 以数据为中心的 AI 方法论
 - **Annotation Guidelines** — Pustejovsky, J. & Stubbs, A., 2012. *Natural Language Annotation for Machine Learning.* O'Reilly — 标注规范设计方法
 - **Cost Estimation** — Boehm, B., 1981. *Software Engineering Economics.* Prentice Hall — 工程成本估算模型的范式来源
-- **Reverse Engineering** — Chikofsky, E.J. & Cross, J.H., 1990. *Reverse Engineering and Design Recovery.* IEEE Software — 逆向工程方法论
 
 ---
 
@@ -376,6 +375,6 @@ CI 通过 GitHub Actions 在 Python 3.10–3.13 上自动运行测试；Tag 推�
 ---
 
 <div align="center">
-<sub><a href="https://knowlyr.com/opensource/data-recipe.html">DataRecipe</a> — 自动化数据集逆向工程与复刻成本估算</sub><br/>
+<sub><a href="https://knowlyr.com/opensource/data-recipe.html">DataRecipe</a> — 自动化数据集结构与 Rubric 解析及构建成本估算</sub><br/>
 <sub>Built by <a href="https://github.com/knowlyr">Knowlyr（集识光年）</a> · <a href="https://knowlyr.com">knowlyr.com</a> · <a href="https://knowlyrlab.com">Seven Eighths Lab</a></sub>
 </div>
