@@ -11,7 +11,7 @@
 
 <h1>DataRecipe</h1>
 
-<h3>Automated Dataset Reverse Engineering and Reproduction Cost Estimation</h3>
+<h3>Automated Dataset Analysis and Construction Cost Estimation</h3>
 
 <p><em>Extract schemas, annotation rubrics, cost models, and 23+ production documents from HuggingFace datasets or specification files.</em></p>
 
@@ -30,7 +30,7 @@
 
 ---
 
-**DataRecipe** (`knowlyr-datarecipe`) reverse-engineers AI datasets and requirement documents (PDF, Word, images, text) into actionable reproduction blueprints. A 6-stage analysis pipeline infers schemas, extracts rubrics and prompt templates, models phased human/machine costs, and generates 23+ human-readable and agent-ready files.
+**DataRecipe** (`knowlyr-datarecipe`) analyzes AI datasets and requirement documents (PDF, Word, images, text) and turns them into actionable documentation of the dataset's structure, rubrics, and construction methodology. A 6-stage analysis pipeline infers schemas, extracts rubrics and prompt templates, models phased human/machine costs, and generates 23+ human-readable and agent-ready files.
 
 ## Installation
 
@@ -92,7 +92,7 @@ Generates 23+ structured documents tailored to 6 stakeholder roles (executives, 
 | Executives | `01_决策参考/` | Value score, ROI analysis, competitive positioning |
 | Project Managers | `02_项目管理/` | Milestones, acceptance criteria, risk register |
 | Annotation Team | `03_标注规范/` | Annotation spec, training guide, QA checklist |
-| Engineering Team | `04_复刻指南/` | Production SOP, data schema, reproduction strategy |
+| Engineering Team | `04_复刻指南/` | Production SOP, data schema, construction strategy |
 | Finance | `05_成本分析/` | Phased cost breakdown, human-machine split |
 | AI Agents | `08_AI_Agent/` | Structured context JSON, workflow state, executable pipeline YAML |
 
@@ -251,11 +251,11 @@ Reproducing an AI dataset requires answering three questions: **what the data lo
 
 | Core Problem | Formalization | Limitation of Manual Workflows | DataRecipe Approach |
 |:---|:---|:---|:---|
-| **Manual Reverse Engineering** | Inferring construction specs requires reading papers, inspecting samples, and authoring guidelines by hand | Slow, subjective, non-reusable across datasets | 6-stage automated pipeline from schema inference to industry benchmarks |
-| **Cost Opacity** | Reproduction cost depends on annotation scheme, staffing, and QA ($\sum_i f(t_i, c_i, q_i)$) | Relies on rough guesses without structured models | Token-level analysis + phased cost breakdown + human-machine split |
+| **Manual Dataset Analysis** | Inferring construction specs requires reading papers, inspecting samples, and authoring guidelines by hand | Slow, subjective, non-reusable across datasets | 6-stage automated pipeline from schema inference to industry benchmarks |
+| **Cost Opacity** | Construction cost depends on annotation scheme, staffing, and QA ($\sum_i f(t_i, c_i, q_i)$) | Relies on rough guesses without structured models | Token-level analysis + phased cost breakdown + human-machine split |
 | **Documentation Fragmentation** | Executives, PMs, annotators, and engineers need different views | Hand-written docs drift in format and numbers | 23+ synchronized documents in Markdown and JSON/YAML |
 
-> DataRecipe is not a dataset viewer — it is a reverse-engineering tool that turns samples or specs into a complete reproduction plan.
+> DataRecipe is not a dataset viewer — it is a dataset analysis tool that turns samples or specs into a complete plan for building the dataset.
 
 ---
 
@@ -326,12 +326,12 @@ graph LR
 
 | Layer | Project | Description | Repo |
 |:---|:---|:---|:---|
-| Discovery | **AI Dataset Radar** | Dataset competitive intelligence and trend tracking | [GitHub](https://github.com/knowlyr/ai-dataset-radar) |
-| Analysis | **DataRecipe** | Reverse engineering, schema inference, cost modeling, LLM enhancement | You are here |
+| Discovery | **AI Dataset Radar** | Dataset tracking and trend analysis | [GitHub](https://github.com/knowlyr/ai-dataset-radar) |
+| Analysis | **DataRecipe** | Schema & rubric analysis, cost modeling, LLM enhancement | You are here |
 | Production | **DataSynth** / **DataLabel** | LLM batch synthesis / lightweight annotation | [GitHub](https://github.com/knowlyr/data-synth) · [GitHub](https://github.com/knowlyr/data-label) |
 | Quality | **DataCheck** | Rule validation, duplicate detection, distribution analysis | [GitHub](https://github.com/knowlyr/data-check) |
 | Audit | **ModelAudit** | Distillation detection, model fingerprinting | [GitHub](https://github.com/knowlyr/model-audit) |
-| Identity | **knowlyr-id** | Identity system + AI employee runtime | — |
+| Identity | **knowlyr-id** | Identity & governance layer | — |
 | Deliberation | **ensoul** | Structured dialectical deliberation, persistent memory, MCP-native | [GitHub](https://github.com/knowlyr/ensoul) |
 | Agent Training | **knowlyr-gym** | Gymnasium-style RL framework, process reward models, SFT/DPO/GRPO | [GitHub](https://github.com/knowlyr/knowlyr-gym) |
 
@@ -364,7 +364,6 @@ CI runs on GitHub Actions across Python 3.10–3.13. Tag pushes publish to PyPI 
 - **Data-Centric AI** — Zha, D. et al., 2023. *Data-centric Artificial Intelligence: A Survey.* [arXiv:2303.10158](https://arxiv.org/abs/2303.10158)
 - **Annotation Guidelines** — Pustejovsky, J. & Stubbs, A., 2012. *Natural Language Annotation for Machine Learning.* O'Reilly
 - **Cost Estimation** — Boehm, B., 1981. *Software Engineering Economics.* Prentice Hall
-- **Reverse Engineering** — Chikofsky, E.J. & Cross, J.H., 1990. *Reverse Engineering and Design Recovery.* IEEE Software
 
 ---
 
@@ -375,6 +374,6 @@ CI runs on GitHub Actions across Python 3.10–3.13. Tag pushes publish to PyPI 
 ---
 
 <div align="center">
-<sub><a href="https://knowlyr.com/en/opensource/data-recipe.html">DataRecipe</a> — automated dataset reverse engineering and reproduction cost estimation</sub><br/>
+<sub><a href="https://knowlyr.com/en/opensource/data-recipe.html">DataRecipe</a> — automated dataset analysis and construction cost estimation</sub><br/>
 <sub>Built by <a href="https://github.com/knowlyr">Knowlyr（集识光年）</a> · <a href="https://knowlyr.com">knowlyr.com</a> · <a href="https://knowlyrlab.com">Seven Eighths Lab</a></sub>
 </div>
