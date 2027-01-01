@@ -247,7 +247,7 @@ graph LR
 
 ## Problem Statement
 
-Reproducing an AI dataset requires answering three questions: **what the data looks like** (Schema), **what it costs** (Cost), and **how to build it** (Methodology).
+Building a similar AI dataset requires answering three questions: **what the data looks like** (Schema), **what it costs** (Cost), and **how to build it** (Methodology).
 
 | Core Problem | Formalization | Limitation of Manual Workflows | DataRecipe Approach |
 |:---|:---|:---|:---|
